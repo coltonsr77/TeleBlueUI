@@ -4,7 +4,7 @@ Website: https://coltonsr77.github.io/TeleBlueUI/
 
 Report bugs on https://github.com/coltonsr77/TeleBlueUI/issues/
 
-Latest Version: 0.4.3
+Latest Version: 0.4.4
 
 This website was only tested on PC.
 
