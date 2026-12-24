@@ -3,26 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TBOS</title>
+  <title>TeleBlue — Home</title>
   <style id="webmakerstyle">
-    /* General Reset */
-    body,html {
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-      background-color: #f0f8ff;
-      color: #000;
+    :root {
+      color-scheme: dark;
+      --ink: #e8ede5;
+      --muted: #a0aaa0;
+      --blue: #688e80;
+      --cyan: #d2b56e;
+      --surface: rgba(20, 27, 24, 0.9);
+      --line: rgba(172, 177, 151, 0.2);
     }
 
-    /* Startup Screen */
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0b100e;
+      color: var(--ink);
+    }
+
     #startup-screen {
       position: fixed;
       inset: 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #000;
-      color: #fff;
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(77, 119, 96, 0.16), transparent 48%),
+        #070b09;
+      color: var(--ink);
       z-index: 9999;
       opacity: 1;
       visibility: visible;
@@ -30,6 +46,7 @@
     }
 
     #startup-screen.hidden {
+      display: flex;
       opacity: 0;
       visibility: hidden;
     }
@@ -37,117 +54,487 @@
     #startup-screen .startup-content {
       text-align: center;
       max-width: 90%;
-      padding: 1rem;
+      padding: 2rem;
     }
 
     #startup-screen img {
       display: block;
-      max-width: 320px;
-      width: 60vw;
+      max-width: 360px;
+      width: min(72vw, 360px);
       height: auto;
-      margin: 0 auto 1rem;
+      margin: 0 auto 1.5rem;
     }
 
     #startup-screen .startup-text {
-      font-size: 1.1rem;
-      letter-spacing: 0.04em;
+      color: #c0c4b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
     }
 
-    /* Hidden Class */
     .hidden {
       display: none;
     }
 
-    /* Cable Box Interface */
     #cable-interface {
-      display: flex;
-      height: 100vh;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      min-height: 100vh;
+      background:
+        repeating-linear-gradient(0deg, rgba(195, 204, 184, 0.025) 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at 76% 2%, rgba(69, 110, 85, 0.15), transparent 39%),
+        linear-gradient(145deg, #151b17 0%, #0b100e 58%, #101612 100%);
     }
 
-    /* Sidebar Section */
+    #cable-interface.hidden {
+      display: none;
+    }
+
     #sidebar {
-      width: 200px;
-      background-color: #add8e6;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 20px;
-      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+      padding: 28px 18px 20px;
+      border-right: 1px solid var(--line);
+      background: rgba(7, 11, 9, 0.76);
     }
 
-    /* Logo */
     #logo-container {
-      margin-bottom: 20px;
-      width: 100%;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      min-height: 56px;
+      margin: 0 8px 34px;
     }
 
     #logo {
-      max-width: 80%;
+      display: block;
+      width: 100%;
+      max-width: 195px;
       height: auto;
-      border-radius: 5px;
     }
 
-    /* Vertical Buttons */
+    .nav-label,
+    .eyebrow {
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .nav-label {
+      margin: 0 12px 12px;
+    }
+
     #button-panel {
       display: flex;
       flex-direction: column;
-      width: 100%;
+      gap: 6px;
     }
 
     .vertical-button {
-      margin-bottom: 10px;
-      padding: 10px;
-      background-color: #4682b4;
-      color: #fff;
-      border: none;
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 13px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: #bec5bb;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
       text-align: left;
       cursor: pointer;
-      border-radius: 5px;
+      transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
     }
 
-    .vertical-button:hover {
-      background-color: #5f9ea0;
-    }
-
-    /* Main Display Area */
-    #main-display {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      align-items: flex-start;
-      padding: 20px;
-      position: relative;
-    }
-
-    /* Black Box */
-    #black-box {
-      width: 100%;
-      height: 200px;
-      background-color: #000;
+    .vertical-button:first-child {
+      border-color: rgba(210, 181, 110, 0.32);
+      background: linear-gradient(100deg, rgba(210, 181, 110, 0.14), rgba(210, 181, 110, 0.025));
       color: #fff;
-      padding: 10px;
+    }
+
+    .vertical-button:hover,
+    .vertical-button:focus-visible {
+      border-color: var(--line);
+      background: rgba(116, 146, 122, 0.13);
+      color: #fff;
+      outline: none;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 16px 12px 4px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.6;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      color: #d1d6c8;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    #main-display {
+      width: min(100%, 1500px);
+      margin: 0 auto;
+      padding: 28px clamp(22px, 4vw, 64px) 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 44px;
+      margin-bottom: clamp(30px, 5vw, 58px);
+    }
+
+    .breadcrumb {
+      color: var(--muted);
+      font-size: 0.83rem;
+      letter-spacing: 0.03em;
+    }
+
+    .system-status {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #c4c7b8;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .status-light {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d2b56e;
+      box-shadow: 0 0 12px rgba(210, 181, 110, 0.5);
+    }
+
+    .welcome {
+      margin-bottom: 28px;
+    }
+
+    .welcome .eyebrow {
+      margin: 0 0 12px;
+      color: var(--cyan);
+    }
+
+    .welcome h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 650;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    .welcome p:last-child {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(250px, 0.8fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    #black-box {
+      position: relative;
+      display: flex;
+      min-height: 330px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: clamp(24px, 3.2vw, 42px);
+      border: 1px solid rgba(174, 182, 153, 0.24);
       border-radius: 5px;
-      margin-bottom: 20px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      background:
+        linear-gradient(110deg, rgba(5, 10, 8, 0.08) 0%, rgba(5, 10, 8, 0.22) 40%, rgba(5, 10, 8, 0.88) 100%),
+        radial-gradient(ellipse at 26% 68%, rgba(64, 112, 80, 0.42), transparent 36%),
+        radial-gradient(ellipse at 72% 30%, rgba(105, 101, 65, 0.24), transparent 34%),
+        linear-gradient(135deg, #29372c, #1a241d 55%, #0a100d);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    }
+
+    #black-box::before {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(221, 226, 206, 0.045) 4px);
+      content: "";
+      pointer-events: none;
+    }
+
+    .preview-top,
+    .preview-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      background: rgba(5, 9, 7, 0.65);
+      color: #f1f0e7;
+      font-size: 0.66rem;
+      font-weight: 750;
+      letter-spacing: 0.15em;
+    }
+
+    .live-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #da665a;
+      box-shadow: 0 0 9px rgba(218, 102, 90, 0.65);
     }
 
     #black-box h3 {
-      margin: 0 0 10px 0;
-      font-size: 18px;
+      margin: 0 0 9px;
+      color: #c2b783;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
     }
 
-    /* Weather Widget */
+    #black-box p {
+      max-width: 410px;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+
+    .preview-note {
+      margin-top: 12px !important;
+      color: #c0c5b8 !important;
+      font-size: 0.88rem !important;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      line-height: 1.5 !important;
+    }
+
     #weather-widget {
-      background-color: #ffeb3b;
-      color: #000;
-      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+      padding: 26px;
+      border: 1px solid var(--line);
       border-radius: 5px;
-      text-align: center;
-      font-size: 14px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-      width: 100%;
+      background: linear-gradient(145deg, rgba(35, 45, 36, 0.92), rgba(13, 19, 15, 0.97));
+    }
+
+    #weather-widget h2 {
+      margin: 0;
+      color: #d0d0c1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    #weather-info {
+      padding: 20px 0 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    #weather-info p {
+      margin: 7px 0;
+    }
+
+    #weather-info p:first-child {
+      color: #e8ece2;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .widget-caption {
+      margin: 20px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 14px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .service-card {
+      min-height: 114px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .service-card:hover,
+    .service-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(210, 181, 110, 0.48);
+      background: rgba(49, 59, 45, 0.96);
+      outline: none;
+    }
+
+    .service-card span {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--cyan);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .service-card strong {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      #cable-interface {
+        grid-template-columns: 210px minmax(0, 1fr);
+      }
+
+      .dashboard-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.85fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      #cable-interface {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #sidebar {
+        padding: 12px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      #logo-container {
+        min-height: 38px;
+        margin: 0 0 12px;
+      }
+
+      #logo {
+        width: 150px;
+      }
+
+      .nav-label,
+      .sidebar-footer {
+        display: none;
+      }
+
+      #button-panel {
+        flex-direction: row;
+        gap: 5px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      .vertical-button {
+        min-height: 38px;
+        flex: 0 0 auto;
+        padding: 0 11px;
+        font-size: 0.8rem;
+      }
+
+      #main-display {
+        padding: 20px 18px 36px;
+      }
+
+      .topbar {
+        margin-bottom: 36px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #black-box {
+        min-height: 280px;
+      }
+
+      #weather-widget {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .system-status {
+        font-size: 0.62rem;
+      }
+
+      .welcome p:last-child {
+        font-size: 0.88rem;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 82px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -160,33 +547,79 @@
   </div>
 
   <div id="cable-interface" class="hidden">
-    <div id="sidebar">
+    <aside id="sidebar">
       <div id="logo-container">
         <img id="logo" src="teleblue_logo.png" alt="TeleBlue Logo" />
       </div>
-      <div id="button-panel">
+      <p class="nav-label">Your TeleBlue</p>
+      <nav id="button-panel" aria-label="Main navigation">
         <button class="vertical-button" onclick="location.href='telebluerrors/protocol_error.html'">On Demand</button>
         <button class="vertical-button" onclick="location.href='telebluerrors/FSID.html'">Channel Guide</button>
         <button class="vertical-button" onclick="location.href='apps/calendar.html'">Calendar</button>
         <button class="vertical-button" onclick="location.href='telebluerrors/missingfile.html'">News</button>
         <button class="vertical-button" onclick="location.href='telebluerrors/missingfile.html'">Shop</button>
         <button class="vertical-button" onclick="location.href='apps/settings/settings.html'">Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <strong>TELEBLUE OS</strong>
+        Your home for what’s on.
       </div>
-    </div>
+    </aside>
 
-    <div id="main-display">
-      <div id="black-box">
-        <h3>Now Playing</h3>
-        <p>Your live program preview will appear here.</p>
-      </div>
+    <main id="main-display">
+      <header class="topbar">
+        <span class="breadcrumb">TELEBLUE <span aria-hidden="true">/</span> HOME</span>
+        <span class="system-status"><span class="status-light" aria-hidden="true"></span> System online</span>
+      </header>
 
-      <div id="weather-widget">
-        <h2>Weather</h2>
-        <div id="weather-info">
-          <p>Loading...</p>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <p class="eyebrow">Your screen, your world</p>
+        <h1 id="welcome-title">Welcome home.</h1>
+        <p>Settle in. Your TeleBlue experience starts here.</p>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Home dashboard">
+        <div id="black-box">
+          <div class="preview-top">
+            <span class="live-badge"><span aria-hidden="true"></span> On air</span>
+          </div>
+          <div class="preview-copy">
+            <h3>Now Playing</h3>
+            <p>Your next favorite is just around the corner.</p>
+            <p class="preview-note">Your live program preview will appear here.</p>
+          </div>
         </div>
-      </div>
-    </div>
+
+        <section id="weather-widget" aria-labelledby="weather-title">
+          <h2 id="weather-title">Local weather</h2>
+          <div id="weather-info" aria-live="polite">
+            <p>Loading...</p>
+          </div>
+          <p class="widget-caption">A little forecast before you find your next show.</p>
+        </section>
+      </section>
+
+      <section aria-labelledby="services-title">
+        <div class="section-heading">
+          <h2 id="services-title">Explore TeleBlue</h2>
+          <span>Everything in one place</span>
+        </div>
+        <div class="service-grid">
+          <button class="service-card" onclick="location.href='telebluerrors/protocol_error.html'">
+            <span>01 / Watch</span>
+            <strong>On Demand</strong>
+          </button>
+          <button class="service-card" onclick="location.href='telebluerrors/FSID.html'">
+            <span>02 / Browse</span>
+            <strong>Channel Guide</strong>
+          </button>
+          <button class="service-card" onclick="location.href='apps/calendar.html'">
+            <span>03 / Your day</span>
+            <strong>Calendar</strong>
+          </button>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
